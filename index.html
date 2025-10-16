@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happpppiieeeee Birthday Swarnieeeeeee :)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="hero">
+      <h1 class="title">Happpppiieeeee Birthday Swarnieeeeeee :)</h1>
+      <p class="subtitle">Counting down to 4 November 2025</p>
+      <div id="countdown" class="countdown">--d --h --m --s</div>
+      <div class="controls">
+        <button id="play-music" class="btn">▶︎ Play Music</button>
+        <button id="pop-btn" class="btn">🎊 Pop Party Poppers</button>
+        <button id="reset-btn" class="btn secondary">↺ Reset Candles</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="cake-wrap">
+        <!-- Simple cake with three candles (SVG) -->
+        <svg id="cake-svg" viewBox="0 0 600 400" class="cake-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- cake base -->
+          <rect x="80" y="180" width="440" height="140" rx="20" class="cake-base"/>
+          <rect x="120" y="130" width="360" height="80" rx="18" class="cake-top"/>
+          <!-- candle 1 -->
+          <g class="candle" id="candle-1" transform="translate(200,90)">
+            <rect x="-12" y="0" width="24" height="70" rx="6" class="candle-body"/>
+            <g class="flame" id="flame-1">
+              <ellipse cx="0" cy="-8" rx="10" ry="18" class="flame-outer"/>
+              <ellipse cx="0" cy="-6" rx="5" ry="10" class="flame-inner"/>
+            </g>
+          </g>
+          <!-- candle 2 -->
+          <g class="candle" id="candle-2" transform="translate(300,70)">
+            <rect x="-12" y="0" width="24" height="90" rx="6" class="candle-body"/>
+            <g class="flame" id="flame-2">
+              <ellipse cx="0" cy="-8" rx="10" ry="18" class="flame-outer"/>
+              <ellipse cx="0" cy="-6" rx="5" ry="10" class="flame-inner"/>
+            </g>
+          </g>
+          <!-- candle 3 -->
+          <g class="candle" id="candle-3" transform="translate(400,90)">
+            <rect x="-12" y="0" width="24" height="70" rx="6" class="candle-body"/>
+            <g class="flame" id="flame-3">
+              <ellipse cx="0" cy="-8" rx="10" ry="18" class="flame-outer"/>
+              <ellipse cx="0" cy="-6" rx="5" ry="10" class="flame-inner"/>
+            </g>
+          </g>
+          <!-- sparkles group (hidden until popped) -->
+          <g id="sparkles" class="sparkles" opacity="0"></g>
+        </svg>
+      </section>
+    </main>
+  </div>
+
+  <!-- Confetti canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- YouTube player container (dynamically inserted when Play Music clicked) -->
+  <div id="yt-container" class="yt-container" aria-hidden="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-confetti@latest/dist/js-confetti.browser.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
